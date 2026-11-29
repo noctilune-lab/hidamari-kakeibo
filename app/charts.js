@@ -57,3 +57,32 @@ export function progress(ratio, label) {
   const p = Math.max(0, Math.min(1, ratio)) * 100;
   return `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.toFixed(1)}" aria-label="${esc(label)}"><i style="width:${p}%"></i></div>`;
 }
+
+// Step chart of the balance through a pay cycle. points: [{offset, balance, bill?}], days = cycle length.
+export function stepChart(points, days, takeHome, bills) {
+  const W = 520, H = 300, padL = 48, padR = 12, padT = 22, padB = 44;
+  const x = (d) => padL + (d / (days - 1)) * (W - padL - padR);
+  const y = (v) => padT + (1 - v / takeHome) * (H - padT - padB);
+  let svg = `<svg class="cols step" viewBox="0 0 ${W} ${H}" role="img" aria-label="給料日からの残高の予測（階段グラフ）">`;
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(t * takeHome)}" y2="${y(t * takeHome)}" class="grid"/><text x="${padL - 6}" y="${y(t * takeHome) + 4}" class="ax" text-anchor="end">${Math.round((t * takeHome) / 10000)}万</text>`;
+  }
+  let d = `M${x(0)},${y(points[0].balance)}`;
+  points.slice(1).forEach((p, i) => { d += ` H${x(p.offset)} V${y(p.balance)}`; });
+  d += ` H${x(days - 1)}`;
+  const last = points[points.length - 1];
+  svg += `<path d="${d} V${y(0)} H${x(0)} Z" class="stepfill"/><path d="${d}" class="stepline"/>`;
+  bills.forEach((b, i) => {
+    const cx = x(b.offset);
+    svg += `<line x1="${cx}" x2="${cx}" y1="${padT}" y2="${H - padB}" class="billtick${b.paid ? ' paid' : ''}"/><circle cx="${cx}" cy="${H - padB + 5}" r="4" class="dot${b.paid ? ' paid' : ''}"/>`;
+    svg += `<text x="${cx}" y="${H - 22 + (i % 2) * 15}" class="ax" text-anchor="middle">${b.due.day}日</text>`;
+  });
+  svg += `<text x="${x(0) + 4}" y="${y(points[0].balance) - 5}" class="ax ref">給料日 ${yen(points[0].balance)}</text>`;
+  svg += `<text x="${W - padR}" y="${y(last.balance) - 6}" class="ax ref" text-anchor="end">月末の予想 ${yen(last.balance)}</text>`;
+  return svg + '</svg>';
+}
+
+// Balance by month as CSS bars (one per payment).
+export function balanceBars(rows, start) {
+  return `<ol class="bbars" aria-label="月ごとのローン残高">${rows.map((r) => `<li title="${esc(r.month)} 残高 ${yen(r.balance)}"><i style="height:${Math.max((r.balance / start) * 100, 1)}%"></i></li>`).join('')}</ol>`;
+}

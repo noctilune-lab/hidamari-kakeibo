@@ -120,6 +120,25 @@ button { font-family: var(--sans); }
 .subtotals li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 14px; }
 .subtotals .sum { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 0; margin-top: 2px; }
 
+/* bills and debt */
+.tagline { max-width: 1180px; margin: 0 auto; padding: 6px 20px 0; font-size: 12px; color: var(--ink2); line-height: 1.45; }
+.tagline b { color: var(--ink); }
+.ledger tr.isPaid td, .ledger tr.isPaid th { color: var(--ink2); }
+.toggle { display: inline-flex; align-items: center; cursor: pointer; gap: 6px; }
+.toggle input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--green); }
+.chip.off { background: var(--ochre-bg); color: var(--ochre-d); }
+.cols.step .ax { font-size: 12.5px; } .cols.step .ax.ref { font-size: 13px; }
+.cols.step .stepfill { fill: var(--green-bg); } .cols.step .stepline { fill: none; stroke: var(--green); stroke-width: 2.5; }
+.cols.step .billtick { stroke: var(--ochre); stroke-width: 1; stroke-dasharray: 3 3; } .cols.step .billtick.paid { stroke: var(--rule); }
+.cols.step .dot { fill: var(--ochre); } .cols.step .dot.paid { fill: var(--rule); }
+.loanfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 10px; }
+.loanfacts div { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.loanfacts dt { font-size: 12px; color: var(--ink2); } .loanfacts dd { margin: 0; font: 700 20px var(--serif); }
+.extra { display: grid; grid-template-columns: auto 1fr 150px; gap: 10px; align-items: center; }
+.extra label { font-weight: 600; font-size: 14px; } .extra input[type=range] { padding: 0; min-height: 0; accent-color: var(--ochre); }
+.bbars { list-style: none; margin: 0; padding: 0; height: 210px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 2px solid var(--ink); }
+.bbars li { flex: 1; height: 100%; display: flex; align-items: flex-end; } .bbars i { display: block; width: 100%; background: var(--green); border-radius: 2px 2px 0 0; }
+
 /* goals */
 .goalgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
 .goal { margin: 0; }
@@ -142,7 +161,7 @@ button { font-family: var(--sans); }
 
 /* misc blocks */
 .notes { margin: 0; padding-left: 18px; font-size: 14px; } .notes li { margin: 3px 0; }
-.linkcards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 6px; }
+.linkcards { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 6px; }
 .linkcards a { display: grid; gap: 2px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--ochre); border-radius: 6px; padding: 9px 12px; text-decoration: none; color: var(--ink); }
 .linkcards a:hover { background: var(--ochre-bg); }
 .linkcards strong { font-family: var(--serif); font-size: 15px; color: var(--green); }
@@ -160,6 +179,7 @@ button { font-family: var(--sans); }
   .stats.three { grid-template-columns: 1fr; }
   .stats .stat:nth-child(5):last-child { grid-column: 1 / -1; }
   .linkcards { grid-template-columns: repeat(2, 1fr); }
+  .loanfacts { grid-template-columns: 1fr; } .extra { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 15px; }
@@ -167,7 +187,8 @@ button { font-family: var(--sans); }
   .brand { font-size: 17px; flex: 1; } .brand small { display: none; } .brand-mark { width: 30px; height: 30px; }
   .months button { padding: 6px 11px; }
   .nav { order: 3; flex: 1 0 100%; justify-content: space-between; margin: 0 -4px; }
-  .nav a { padding: 7px 8px; font-size: 14px; }
+  .nav a { padding: 7px 5px; font-size: 13px; }
+  .tagline { padding: 5px 10px 0; font-size: 11px; }
   main { padding: 12px 10px 24px; }
   .pagehead h1 { font-size: 22px; } .pagehead p { font-size: 13px; margin-bottom: 10px; }
   .stat { padding: 7px 10px; } .stat strong { font-size: 19px; } .stat-s { font-size: 11px; }

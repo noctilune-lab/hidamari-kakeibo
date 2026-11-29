@@ -37,6 +37,21 @@ export const GOALS = [
   { id: 'travel', name: '旅行', target: 200000, saved: 85000, deadline: '2027-07', memo: '家族旅行を借入や生活費に頼らず行くための積立' },
 ];
 
+// Fixed bills of the sample household. Each belongs to a spending category (the amount is that category's actual for the
+// month, see calc.js) and has a day of the month it falls due. Payday is the 25th; a pay cycle runs 25th to 24th.
+export const PAYDAY = 25;
+export const BILLS = [
+  { id: 'housing', name: '家賃・管理費', category: 'housing', day: 27 },
+  { id: 'insurance', name: '保険料', category: 'insurance', day: 26 },
+  { id: 'telecom', name: '通信費', category: 'telecom', day: 25 },
+  { id: 'education', name: '習い事・教育費', category: 'education', day: 10 },
+  { id: 'utilities', name: '水道光熱費', category: 'utilities', day: 15 },
+];
+
+// One sample loan, stated plainly as sample data. It is NOT part of the 360,000 yen spending plan above.
+// Payments start the month after CURRENT_MONTH.
+export const LOAN = { name: 'マイカーローン（サンプル）', balance: 860000, payment: 28000, rate: 3.9 };
+
 // Every actual is the sum of these entries: [day, category id, note, amount].
 const LEDGER = {
   '2026-09': [

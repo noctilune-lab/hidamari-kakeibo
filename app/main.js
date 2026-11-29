@@ -8,11 +8,13 @@ const PAGES = [
   ['', '概要', 'overview'],
   ['budget', '予算', 'budget'],
   ['expenses', '支出', 'expenses'],
+  ['bills', '支払い', 'bills'],
+  ['debt', '返済', 'debt'],
   ['goals', '目標', 'goals'],
   ['year', '年間', 'year'],
   ['guide', 'ガイド', 'guide'],
 ];
-const TITLES = { overview: '概要', budget: '予算と実績', expenses: '支出の記録', goals: '貯蓄目標', year: '年間ビュー', guide: '使い方ガイド' };
+const TITLES = { overview: '概要', budget: '予算と実績', expenses: '支出の記録', bills: '支払いカレンダー', debt: '返済シミュレーター', goals: '貯蓄目標', year: '年間ビュー', guide: '使い方ガイド' };
 
 const app = document.getElementById('app');
 let token = 0;
@@ -36,7 +38,7 @@ async function render() {
     if (mine !== token) return;
     app.innerHTML = view.render(store.get());
     view.bind?.(app, store);
-    document.title = `${TITLES[name]} — ひだまり家計帳`;
+    document.title = `${TITLES[name]} — Hidamari Kakeibo / ひだまり家計帳`;
   } catch (err) {
     app.innerHTML = `<p class="loading">ページを表示できませんでした：${String(err.message).replace(/</g, '&lt;')}</p>`;
   }

@@ -3,10 +3,10 @@
 
 import { seedEntries, CURRENT_MONTH } from './data.js';
 
-const KEY = 'hidamari-kakeibo-v1';
+const KEY = 'hidamari-kakeibo-v2';
 const listeners = new Set();
 
-const fresh = () => ({ entries: seedEntries(), month: CURRENT_MONTH, filter: 'all', sort: 'date-desc', contrib: {}, nextId: 1 });
+const fresh = () => ({ entries: seedEntries(), month: CURRENT_MONTH, filter: 'all', sort: 'date-desc', contrib: {}, paid: {}, extra: 0, nextId: 1 });
 
 function load() {
   try {
@@ -29,6 +29,9 @@ export function set(patch) {
   save();
   listeners.forEach((fn) => fn());
 }
+
+// Same as set() but without redrawing: for controls that update their own results while being dragged.
+export function setQuiet(patch) { state = { ...state, ...patch }; save(); }
 
 export const subscribe = (fn) => listeners.add(fn);
 
